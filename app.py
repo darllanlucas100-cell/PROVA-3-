@@ -204,13 +204,12 @@ body {{
 # 3. INTERFACE DO USUÁRIO (UI)
 # ==============================================================================
 app_ui = ui.page_fluid(
-    app_ui = ui.page_fluid(
     ui.tags.head(
         ui.tags.style(custom_css),
         ui.tags.script(src="https://cdn.plot.ly/plotly-2.35.2.min.js"),
     ),
-,
     # Cabeçalho Institucional
+
     ui.div(
         ui.h2("Painel Analítico: Evasão, Retenção e Conclusão no CCEN / UFPB"),
         ui.p(
@@ -449,7 +448,7 @@ def server(input, output, session):
             xaxis=dict(gridcolor="#E2E8F0", zeroline=False),
             yaxis=dict(gridcolor="#E2E8F0", zeroline=False),
         )
-        return ui.HTML(fig.to_html(full_html=False, include_plotlyjs="cdn"))
+        return ui.HTML(fig.to_html(full_html=False, include_plotlyjs=False))
 
     # Gráfico 2: Boxplot (Distribuição da Métrica Selecionada)
     @output
@@ -507,7 +506,7 @@ def server(input, output, session):
             xaxis=dict(gridcolor="#E2E8F0", tickangle=-20),
             yaxis=dict(gridcolor="#E2E8F0", zeroline=False),
         )
-        return ui.HTML(fig.to_html(full_html=False, include_plotlyjs="cdn"))
+        return ui.HTML(fig.to_html(full_html=False, include_plotlyjs=False))
 
     # Tabela Reativa de Estatísticas Descritivas
     @output
