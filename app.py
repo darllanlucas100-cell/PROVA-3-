@@ -10,12 +10,17 @@ from shiny import App, reactive, render, ui
 # ==============================================================================
 def carregar_dados():
     """Carrega a base em CSV (preferencial) ou Numbers e cria indicadores."""
-    if os.path.exists("discentes_ccen_ufpb.csv"):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(base_dir, "discentes_ccen_ufpb.csv")
+    if not os.path.exists(csv_path):
+        csv_path = "discentes_ccen_ufpb.csv"
+
+    if os.path.exists(csv_path):
         # Tenta UTF-8 e faz fallback para Latin-1 se necessário
         try:
-            df = pd.read_csv("discentes_ccen_ufpb.csv", sep=",", encoding="utf-8")
+            df = pd.read_csv(csv_path, sep=",", encoding="utf-8")
         except UnicodeDecodeError:
-            df = pd.read_csv("discentes_ccen_ufpb.csv", sep=",", encoding="latin-1")
+            df = pd.read_csv(csv_path, sep=",", encoding="latin-1")
     elif os.path.exists("discentes_ccen_ufpb.numbers"):
         try:
             from numbers_parser import Document
@@ -209,7 +214,6 @@ app_ui = ui.page_fluid(
         ui.tags.script(src="https://cdn.plot.ly/plotly-2.35.2.min.js"),
     ),
     # Cabeçalho Institucional
-
     ui.div(
         ui.h2("Painel Analítico: Evasão, Retenção e Conclusão no CCEN / UFPB"),
         ui.p(
@@ -296,7 +300,7 @@ app_ui = ui.page_fluid(
                 "Estatísticas Descritivas das Variáveis Numéricas (Reativo aos Filtros)",
                 class_="card-header-ufpb",
             ),
-                ui.output_ui("tabela_descritiva"),
+            ui.output_ui("tabela_descritiva"),
             class_="content-card",
         ),
     ),
@@ -514,7 +518,7 @@ def server(input, output, session):
     def tabela_descritiva():
         df = dados_filtrados()
         if df.empty:
-                    return ui.p("Sem registros para os filtros selecionados.")
+            return ui.p("Sem registros para os filtros selecionados.")
 
         variaveis_alvo = {
             "Qtde Estudantes": "Estudantes Vinculados",
@@ -562,8 +566,6 @@ def server(input, output, session):
             classes="table table-striped table-hover",
         )
         return ui.HTML(html_tabela)
-
-    return ui.HTML(html_tabela)
 
 
 app = App(app_ui, server)
