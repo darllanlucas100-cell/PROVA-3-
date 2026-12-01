@@ -563,8 +563,10 @@ def server(input, output, session):
         html_tabela = pd.DataFrame(linhas).to_html(
             index=False,
             border=0,
+            justify="left",
             classes="table table-striped table-hover",
         )
+
         return ui.HTML(html_tabela)
 
 
