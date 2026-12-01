@@ -296,7 +296,7 @@ app_ui = ui.page_fluid(
                 "Estatísticas Descritivas das Variáveis Numéricas (Reativo aos Filtros)",
                 class_="card-header-ufpb",
             ),
-            ui.output_table("tabela_descritiva"),
+                ui.output_ui("tabela_descritiva"),
             class_="content-card",
         ),
     ),
@@ -510,11 +510,11 @@ def server(input, output, session):
 
     # Tabela Reativa de Estatísticas Descritivas
     @output
-    @render.table
+    @render.ui
     def tabela_descritiva():
         df = dados_filtrados()
         if df.empty:
-            return pd.DataFrame({"Aviso": ["Sem registros para os filtros selecionados."]})
+                    return ui.p("Sem registros para os filtros selecionados.")
 
         variaveis_alvo = {
             "Qtde Estudantes": "Estudantes Vinculados",
@@ -556,7 +556,14 @@ def server(input, output, session):
                     }
                 )
 
-        return pd.DataFrame(linhas)
+        html_tabela = pd.DataFrame(linhas).to_html(
+            index=False,
+            border=0,
+            classes="table table-striped table-hover",
+        )
+        return ui.HTML(html_tabela)
+
+    return ui.HTML(html_tabela)
 
 
 app = App(app_ui, server)
