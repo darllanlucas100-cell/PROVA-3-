@@ -204,7 +204,12 @@ body {{
 # 3. INTERFACE DO USUÁRIO (UI)
 # ==============================================================================
 app_ui = ui.page_fluid(
-    ui.tags.head(ui.tags.style(custom_css)),
+    app_ui = ui.page_fluid(
+    ui.tags.head(
+        ui.tags.style(custom_css),
+        ui.tags.script(src="https://cdn.plot.ly/plotly-2.35.2.min.js"),
+    ),
+,
     # Cabeçalho Institucional
     ui.div(
         ui.h2("Painel Analítico: Evasão, Retenção e Conclusão no CCEN / UFPB"),
